@@ -1,0 +1,501 @@
+:root {
+    --color-primary: #FFB800;        /* Яркий Жёлтый / Акцент */
+    --color-primary-light: #FFD700;  /* Золотой (Ховер) */
+    --color-bg-dark: #1A1A1A;        /* Основной Фон */
+    --color-bg-card: #2C2C2C;        /* Фон Карточек/Шапки/Меню */
+    --color-text-main: #EAEAEA;      /* Основной Текст */
+    --color-text-secondary: #AAAAAA; /* Приглушенный Текст */
+    --shadow-glow: rgba(255, 184, 0, 0.4); /* Для эффекта Glow */
+    --transition-speed: 0.3s;
+    --header-height: 60px;
+}
+
+/* ========================================================== */
+/* Базовые Стили и Сброс */
+/* ========================================================== */
+body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-main);
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding-top: var(--header-height); /* Отступ для фиксированного хедера */
+    line-height: 1.4;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ========================================================== */
+/* 1. HEADER (Верхняя Панель) */
+/* ========================================================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: var(--header-height);
+    background-color: var(--color-bg-card);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+.logo-placeholder {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+/* Поле Поиска */
+.search-bar {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+.search-bar input {
+    padding: 8px 15px;
+    border: 1px solid var(--color-primary);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-main);
+    border-radius: 20px 0 0 20px;
+    width: 400px;
+    max-width: 80%;
+    outline: none;
+}
+.search-btn {
+    background-color: var(--color-primary);
+    color: var(--color-bg-dark);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Кнопка Загрузки с Glow-Эффектом */
+.upload-btn {
+    background-color: var(--color-primary);
+    color: var(--color-bg-dark);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all var(--transition-speed);
+    box-shadow: 0 0 5px var(--shadow-glow);
+}
+.upload-btn:hover {
+    background-color: var(--color-primary-light);
+    box-shadow: 0 0 10px var(--shadow-glow), 0 0 20px var(--shadow-glow);
+}
+
+.profile-icon i {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+
+/* ========================================================== */
+/* 2. MAIN CONTENT (Контейнер) */
+/* ========================================================== */
+.main-content {
+    display: flex;
+}
+
+/* 3. SIDEBAR (Боковое Меню) */
+.sidebar {
+    width: 220px;
+    background-color: var(--color-bg-card);
+    padding: 10px 0;
+    height: calc(100vh - var(--header-height));
+    position: fixed;
+    overflow-y: auto;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--color-text-main);
+    padding: 10px 20px;
+    margin: 5px 0;
+    transition: background-color var(--transition-speed);
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background-color: var(--color-primary);
+    color: var(--color-bg-dark);
+    border-radius: 0 50px 50px 0;
+}
+.sidebar a i {
+    width: 20px;
+}
+
+
+/* ========================================================== */
+/* 4. VIDEO GRID (Основная Лента) */
+/* ========================================================== */
+/* Основная сетка */
+.video-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Ровно 3 в ряд */
+    gap: 16px;
+    padding: 24px;
+    margin-left: 220px; /* Отступ от сайдбара */
+}
+
+/* Стили для картинки внутри VideoItem */
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    background-color: #333; /* Цвет пока грузится картинка */
+}
+
+/* Адаптивность: если экран станет меньше, переходим на 2 колонки */
+@media (max-width: 1100px) {
+    .video-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Если совсем узко (мобилки) */
+@media (max-width: 600px) {
+    .video-list {
+        margin-left: 0;
+        grid-template-columns: 1fr;
+    }
+}
+.video-card {
+    background-color: var(--color-bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), 0 0 10px var(--shadow-glow);
+}
+
+/* Превью (16:9) */
+
+
+.video-info {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+}
+
+.avatar-placeholder {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--color-primary); /* Жёлтый аватар-заглушка */
+    flex-shrink: 0;
+}
+
+.text-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+    line-height: 1.3;
+    max-height: 2.6em;
+    overflow: hidden;
+}
+
+.text-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+/* ========================================================== */
+/* 5. АДАПТИВНОСТЬ (Mobile First) */
+/* ========================================================== */
+
+/* Mobile (до 768px) */
+@media (max-width: 768px) {
+
+    /* Скрываем сайдбар */
+    .sidebar {
+        display: none;
+    }
+    .video-grid {
+        margin-left: 0; /* Убираем отступ */
+        padding: 10px;
+        grid-template-columns: 1fr; /* Одна колонка */
+    }
+
+    /* Шапка */
+    header {
+        padding: 0 10px;
+    }
+    .search-bar input {
+        width: 100%;
+        border-radius: 20px; /* Целиком закруглённый инпут */
+        border-right: 1px solid var(--color-primary);
+    }
+    .search-btn {
+        display: none; /* Скрываем кнопку, оставляем только инпут */
+    }
+    .upload-btn span {
+        display: none; /* Скрываем текст в кнопке */
+    }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .video-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    .sidebar {
+        width: 180px;
+    }
+    .video-grid {
+        margin-left: 190px;
+    }
+}
+
+
+.main-footer {
+    background-color: var(--color-bg-dark); /* Более глубокий темный цвет */
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px 0 20px 0;
+    margin-left: 220px; /* Совпадает с отступом сайдбара */
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Верхняя часть: Лого, Навигация, Соцсети */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.footer-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-nav a {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.footer-nav a:hover {
+    color: var(--color-primary);
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-social a {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--color-text-main);
+    transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+    background: var(--color-primary);
+    color: var(--color-bg-dark);
+    transform: translateY(-3px);
+}
+
+/* Нижняя часть: Копирайт и Язык */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.8rem;
+}
+
+.footer-lang {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    transition: background 0.2s;
+}
+
+.footer-lang:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-main);
+}
+
+/* Адаптив для мобилок */
+@media (max-width: 900px) {
+    .main-footer {
+        margin-left: 0;
+    }
+    .footer-top {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+
+
+/* Темный фон на весь экран */
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9); /* Очень темный фон */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Поверх всего */
+    backdrop-filter: blur(5px); /* Размытие заднего фона */
+}
+
+/* Контейнер самого окна */
+.modal-content {
+    width: 90%;
+    max-width: 1000px;
+    position: relative;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 50px var(--shadow-glow);
+}
+
+/* Пропорции видео 16:9 */
+.iframe-wrapper {
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    position: relative;
+}
+
+.iframe-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Кнопка закрытия */
+.close-btn {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: var(--color-primary);
+}
+
+/* Стиль карточки, чтобы было понятно, что на неё можно нажать */
+.video-card {
+    background: #212121; /* Цвет карточки как на скрине */
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Обертка для картинки */
+.thumbnail-container {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Жестко держим пропорции */
+    overflow: hidden;
+    background: #000;
+}
+
+.thumbnail-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Картинка заполняет всё пространство без искажений */
+    display: block;
+}
+
+/* Блок с текстом */
+.video-info {
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+}
+
+.text-info h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.2rem;
+    color: #fff;
+    /* Ограничиваем текст двумя строками */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.text-info p {
+    margin: 4px 0 0 0;
+    font-size: 0.85rem;
+    color: #aaa;
+}
